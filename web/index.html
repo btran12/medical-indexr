@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Medical Indexr</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">ICD-10-CM + ICD-10-PCS Search</p>
+          <h1 id="page-title">Find codes by the words clinicians actually use.</h1>
+          <p class="lede">
+            Search the tokenized ICD index by diagnosis or procedure language, then filter by code system, year, and match behavior.
+          </p>
+        </div>
+        <div class="api-card" aria-label="API endpoint">
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Search controls">
+        <form id="search-form" class="search-form">
+          <label class="query-label" for="query-input">Search words</label>
+          <div class="query-row">
+            <input id="query-input" name="query" type="search" autocomplete="off" placeholder="Try cerebral ventricle, gallbladder drainage, cholera..." required />
+            <button type="submit" id="search-button">Search</button>
+          </div>
+
+          <div class="filters" aria-label="Search filters">
+            <label>
+              <span>Version</span>
+              <select id="version-select" name="version">
+                <option value="latest">Latest indexed year</option>
+                <option value="all">All indexed years</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Code system</span>
+              <select id="systems-select" name="systems">
+                <option value="i10cm,i10pcs">CM + PCS</option>
+                <option value="i10cm">ICD-10-CM only</option>
+                <option value="i10pcs">ICD-10-PCS only</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Match mode</span>
+              <select id="mode-select" name="mode">
+                <option value="all">All words</option>
+                <option value="any">Any word</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Limit</span>
+              <select id="limit-select" name="limit">
+                <option value="25">25 results</option>
+                <option value="50">50 results</option>
+                <option value="100">100 results</option>
+              </select>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="status-strip" aria-live="polite">
+        <div id="status-message">Ready when you are.</div>
+        <button id="clear-button" type="button">Clear</button>
+      </section>
+
+      <section id="summary" class="summary" hidden></section>
+      <section id="results" class="results" aria-label="Search results"></section>
+    </main>
+
+    <template id="result-template">
+      <article class="result-card">
+        <div class="result-topline">
+          <div>
+            <span class="system-badge"></span>
+            <span class="version-badge"></span>
+          </div>
+          <span class="score-badge"></span>
+        </div>
+        <h2 class="code"></h2>
+        <p class="description"></p>
+        <p class="short-description"></p>
+        <div class="matched-tokens"></div>
+      </article>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
